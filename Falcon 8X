@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCANSEE AVIATION - Falcon 8X Feasibility Study</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Apply Inter font globally -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f7; /* Apple-like light background */
+            color: #1d1d1f; /* Apple-like dark text */
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom animation classes for fade-in effect */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle dark borders for tables/cards */
+        .card-border {
+            border: 1px solid #d2d2d7;
+            background-color: white;
+        }
+
+        /* Responsive table scrolling for small screens */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        /* Generic Section background container for Parallax */
+        .parallax-section {
+            position: relative;
+            min-height: 60vh;
+            overflow: hidden;
+        }
+
+        /* Generic Background Element for Parallax */
+        .parallax-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            transition: background-image 1.5s ease-in-out;
+        }
+
+        /* Hero Section (Initial styling before image loads) */
+        #hero {
+            background-color: #003366; 
+        }
+        
+        /* Management Section container */
+        #management {
+            background-color: #333; /* Dark fallback */
+        }
+        
+        /* Transportation Data Section container */
+        #data {
+            background-color: #1a1a1a; /* Very dark fallback */
+        }
+        
+        /* Loading spinner CSS */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin-right: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm p-4 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="font-bold text-lg">MCCANSEE AVIATION</a>
+            <div class="space-x-8 text-sm hidden md:flex">
+                <a href="#overview" class="hover:text-blue-600 transition">Falcon 8X</a>
+                <a href="#data" class="hover:text-blue-600 transition">Activity Data</a>
+                <a href="#financials" class="hover:text-blue-600 transition">Financials</a>
+                <a href="#management" class="hover:text-blue-600 transition">Management</a>
+                <a href="#analysis" class="hover:text-blue-600 transition">Recommendation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative">
+
+        <!-- 1. Hero Section (Page 1) - Falcon 8X Image -->
+        <section id="hero" class="h-screen flex items-center justify-center text-center parallax-section">
+            <div id="hero-bg" class="parallax-bg" style="background-color: #003366;"></div>
+            <!-- Overlay for text readability against the background image -->
+            <div id="hero-overlay" class="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity duration-1000">
+                <div id="loading-message-hero" class="flex items-center text-white text-xl p-4 rounded-lg bg-black/70">
+                    <div class="spinner"></div>
+                    <span>Generating Falcon 8X Image...</span>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl px-6 relative z-10 fade-in-section text-white">
+                <h1 class="text-7xl font-extrabold tracking-tight mb-6">
+                    Falcon 8X Feasibility Study
+                </h1>
+                <p class="text-2xl text-gray-200 mb-8">
+                    MCCANSEE AVIATION CONSULTATION
+                </p>
+                <div class="text-xl text-gray-200 font-medium">
+                    <p class="mt-4">
+                        Team: Kirk Huang, Angelo Talmage, Siwei Wang, Jowens Charlotin
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Falcon 8X Overview (Page 23) -->
+        <section id="overview" class="py-24 md:py-36 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 fade-in-section">
+                    <h2 class="text-5xl font-bold mb-4">The Dassault Falcon 8X</h2>
+                    <p class="text-xl text-gray-500">Summary of Aircraft Specifications and Advantages.</p>
+                </div>
+
+                <!-- Specs Grid -->
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <!-- Spec 1: Max Range -->
+                    <div class="p-8 rounded-xl card-border fade-in-section delay-100">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                        <p class="text-4xl font-extrabold">6,450 NM</p>
+                        <p class="text-lg text-gray-500 mt-2">Maximum Range</p>
+                    </div>
+
+                    <!-- Spec 2: Max Speed -->
+                    <div class="p-8 rounded-xl card-border fade-in-section delay-200">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <p class="text-4xl font-extrabold">Mach 0.90</p>
+                        <p class="text-lg text-gray-500 mt-2">Maximum Speed</p>
+                    </div>
+
+                    <!-- Spec 3: Interior -->
+                    <div class="p-8 rounded-xl card-border fade-in-section delay-300">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14h5m-5 4v-4m-12 4h4m-4-4h4m-4-4h4m-4-4h4m-4-4h4m-4-4h4"></path>
+                        </svg>
+                        <p class="text-4xl font-extrabold">16</p>
+                        <p class="text-lg text-gray-500 mt-2">Passenger Capacity, with 3 lounge areas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Transportation Activity Data (Page 2) - New Background Image and Parallax -->
+        <section id="data" class="py-24 md:py-36 parallax-section">
+            <div id="data-bg" class="parallax-bg" style="background-color: #1a1a1a;"></div>
+            
+            <!-- Image Generation Loading Overlay -->
+            <div id="data-overlay" class="absolute inset-0 bg-black/70 flex items-center justify-center transition-opacity duration-1000">
+                <div id="data-loading-message" class="flex items-center text-white text-lg p-4 rounded-lg bg-black/70">
+                    <div class="spinner"></div>
+                    <span>Loading Transportation Image...</span>
+                </div>
+            </div>
+
+            <!-- Content Container (ensure Z-index is higher than overlay) -->
+            <div class="max-w-7xl mx-auto px-6 relative z-10 text-white">
+                <h2 class="text-5xl font-bold text-center mb-12 fade-in-section">TRANSPORTATION ACTIVITY Summary</h2>
+                <div class="table-container card-border rounded-xl shadow-lg fade-in-section bg-white/90 backdrop-blur-sm">
+                    <table class="min-w-full divide-y divide-gray-200 text-left">
+                        <thead class="bg-blue-600/90 text-white">
+                            <tr>
+                                <th class="px-6 py-3 text-xs font-medium uppercase tracking-wider rounded-tl-xl">City Pair</th>
+                                <th class="px-6 py-3 text-xs font-medium uppercase tracking-wider">Distance (NM)</th>
+                                <th class="px-6 py-3 text-xs font-medium uppercase tracking-wider">Hours Per Trip (HR)</th>
+                                <th class="px-6 py-3 text-xs font-medium uppercase tracking-wider">Cost Per Trip</th>
+                                <th class="px-6 py-3 text-xs font-medium uppercase tracking-wider rounded-tr-xl">Annual Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white/90 divide-y divide-gray-200 text-gray-900">
+                            <!-- Data extracted exactly from PDF -->
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - VOBL</td>
+                                <td class="px-6 py-4 whitespace-nowrap">7,060</td>
+                                <td class="px-6 py-4 whitespace-nowrap">13</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$95,550</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$1,146,000</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - RJTT</td>
+                                <td class="px-6 py-4 whitespace-nowrap">5,847</td>
+                                <td class="px-6 py-4 whitespace-nowrap">14</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$79,300</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$475,800</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - ZBAA</td>
+                                <td class="px-6 py-4 whitespace-nowrap">5,854</td>
+                                <td class="px-6 py-4 whitespace-nowrap">13</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$79,300</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$317,200</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - OJAQ</td>
+                                <td class="px-6 py-4 whitespace-nowrap">4,876</td>
+                                <td class="px-6 py-4 whitespace-nowrap">10</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$66,300</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$530,400</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - EGGW</td>
+                                <td class="px-6 py-4 whitespace-nowrap">2,833</td>
+                                <td class="px-6 py-4 whitespace-nowrap">6</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$38,350</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$317,200</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - KVNY</td>
+                                <td class="px-6 py-4 whitespace-nowrap">2,265</td>
+                                <td class="px-6 py-4 whitespace-nowrap">6</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$30,550</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$91,650</td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium">KBOS - KBFI</td>
+                                <td class="px-6 py-4 whitespace-nowrap">2,167</td>
+                                <td class="px-6 py-4 whitespace-nowrap">6</td>
+                                <td class="px-6 py-4 whitespace-nowrap">$29,250</td>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-blue-700">$87,750</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Financials (Pages 24/25 - Implicit) -->
+        <section id="financials" class="py-24 md:py-36 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-5xl font-bold text-center mb-12 fade-in-section">Projected Financial Overview</h2>
+
+                <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                    <!-- Initial Cost -->
+                    <div class="p-8 rounded-xl card-border fade-in-section">
+                        <p class="text-xl text-gray-500 mb-2">Initial Acquisition Cost</p>
+                        <h3 class="text-4xl font-extrabold text-gray-900">
+                            $30M - $60M
+                        </h3>
+                        <p class="mt-4 text-gray-700">Estimated cost range for the Dassault Falcon 8X.</p>
+                    </div>
+
+                    <!-- Annual Fixed Costs - UPDATED CONTENT HERE -->
+                    <div class="p-8 rounded-xl card-border fade-in-section delay-200">
+                        <p class="text-xl text-gray-500 mb-2">Total Annual Expenses Estimate</p>
+                        <ul class="list-disc list-inside space-y-2 mt-4 text-gray-700">
+                            <li class="flex justify-between">
+                                <span class="font-medium">Fixed Annual Expense:</span>
+                                <span class="font-bold text-lg text-blue-600">$1,200,000</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="font-medium">Pilot Training:</span>
+                                <span class="font-bold text-lg text-blue-600">$170,000</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="font-medium">Variable Annual Expense:</span>
+                                <span class="font-bold text-lg text-blue-600">$4,175,000</span>
+                            </li>
+                            <li class="flex justify-between font-bold text-gray-900 pt-2 border-t border-gray-200 mt-4">
+                                <span class="font-extrabold text-xl">Total Annual Estimate:</span>
+                                <span class="font-extrabold text-xl text-blue-700">$5,550,000</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Management and Dispatching (Pages 27 & 28) - New Background Image and Parallax -->
+        <section id="management" class="py-24 md:py-36 relative h-full min-h-[60vh] overflow-hidden parallax-section">
+            <!-- Background Image and Parallax -->
+            <div id="management-bg" class="parallax-bg" style="background-color: #333;"></div>
+            
+            <!-- Image Generation Loading Overlay -->
+            <div id="management-overlay" class="absolute inset-0 bg-black/60 flex items-center justify-center transition-opacity duration-1000">
+                <div id="management-loading-message" class="flex items-center text-white text-lg p-4 rounded-lg bg-black/70">
+                    <div class="spinner"></div>
+                    <span>Loading Management Image...</span>
+                </div>
+            </div>
+
+            <!-- Content Container (ensure Z-index is higher than overlay) -->
+            <div class="max-w-7xl mx-auto px-6 relative z-10 text-white">
+                <h2 class="text-5xl font-bold text-center mb-16 fade-in-section">Managed Operations (Provided by Clay Lacy Management)</h2>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Why Managed (Cost & Staffing) -->
+                    <div class="p-10 rounded-xl card-border bg-white/10 backdrop-blur-sm fade-in-section text-center shadow-2xl">
+                        <h3 class="text-3xl font-semibold mb-4 text-white">Advantage:</h3>
+                        <ul class="list-none space-y-3 text-lg text-gray-200">
+                            <li>Scheduling crews</li>
+                            <li>Maintenance tracking</li>
+                            <li>Compliance with FAA regs</li>
+                            <li>MELs, inspections, ADs, SBs</li>
+                            <li>Fueling, detailing</li>
+                            <li>Dispatch planning, weather</li>
+                            <li>Recordkeeping</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role of Dispatching -->
+                    <div class="p-10 rounded-xl card-border bg-white/10 backdrop-blur-sm fade-in-section delay-200 text-center shadow-2xl">
+                        <h3 class="text-3xl font-semibold mb-4 text-white">Role of Dispatching</h3>
+                        <p class="text-xl font-medium text-blue-300 mb-4">"Initiate, conduct, and terminate"</p>
+                        <ul class="list-none space-y-3 text-lg text-gray-200">
+                            <li>Crew schedule, aircraft schedule management.</li>
+                            <li>Comprehensive Flight Planning.</li>
+                            <li>Handling In-Flight Changes and Updates.</li>
+                            <li>Coordinate arrivals and ground handling services.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. Conclusion and Recommendation -->
+        <section id="analysis" class="py-24 md:py-36 bg-white">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-6xl font-extrabold mb-8 fade-in-section">Recommendation</h2>
+                <div class="fade-in-section delay-100">
+                    <p class="text-2xl text-gray-700 leading-relaxed">
+                        The Dassault Falcon 8X is a recommended fit for the transportation activities analyzed.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-sm text-gray-400">&copy; 2025 MCCANSEE Aviation Consultation. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Image Generation Logic
+        
+        // Configuration array for all sections using generated images
+        const imageSections = [
+            {
+                key: 'heroImage',
+                prompt: "Photorealistic image of a Dassault Falcon 8X business jet taking off from a tropical airport runway at sunset. Cinematic lighting, professional photography, high detail.",
+                bgElement: document.getElementById('hero-bg'),
+                overlayElement: document.getElementById('hero-overlay'),
+                loadingMessageElement: document.getElementById('loading-message-hero')
+            },
+            {
+                key: 'dataImage',
+                prompt: "Photorealistic, slightly blurred wide shot of a world map and a private jet in flight over the ocean, representing global business travel and efficiency. Cinematic, high-resolution.",
+                bgElement: document.getElementById('data-bg'),
+                overlayElement: document.getElementById('data-overlay'),
+                loadingMessageElement: document.getElementById('data-loading-message')
+            },
+            {
+                key: 'managementImage',
+                prompt: "Photorealistic image of a diverse team of professional business people in modern, high-end business attire collaborating in a sleek, minimalist luxury private jet cabin. Soft natural light, high-resolution, business context.",
+                bgElement: document.getElementById('management-bg'),
+                overlayElement: document.getElementById('management-overlay'),
+                loadingMessageElement: document.getElementById('management-loading-message')
+            }
+        ];
+        
+        const maxRetries = 5;
+
+        // Utility for exponential backoff
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        /**
+         * Applies the image data to the background element and hides the loading overlay.
+         * @param {string} imageUrl - The Base64 image URL.
+         * @param {HTMLElement} targetElement - The element to set the background image on.
+         * @param {HTMLElement} overlayElement - The overlay to fade out.
+         * @param {HTMLElement} loadingMessageElement - The loading message element to remove.
+         */
+        function applyImage(imageUrl, targetElement, overlayElement, loadingMessageElement) {
+            targetElement.style.backgroundImage = `url('${imageUrl}')`;
+            targetElement.style.backgroundSize = 'cover';
+            targetElement.style.opacity = 1; 
+
+            // Keep the semi-transparent overlay (bg-black/50 or bg-black/70)
+            overlayElement.style.opacity = 1; 
+            
+            // Hide and remove the loading message and spinner within the overlay
+            loadingMessageElement.classList.add('opacity-0'); 
+            setTimeout(() => {
+                loadingMessageElement.remove();
+            }, 1000); 
+        }
+
+        /**
+         * Generates an image using the Gemini API, caches it, and applies it as a background.
+         * @param {object} sectionConfig - Configuration object for the section.
+         */
+        async function generateAndSetImage(sectionConfig) {
+            const { key, prompt, bgElement, overlayElement, loadingMessageElement } = sectionConfig;
+            
+            // 1. Try to load from localStorage first
+            const cachedImage = localStorage.getItem(key);
+            if (cachedImage) {
+                // If found in cache, apply it instantly and skip generation
+                applyImage(cachedImage, bgElement, overlayElement, loadingMessageElement);
+                return;
+            }
+            
+            // 2. If not in cache, proceed to generate
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+            let retryCount = 0;
+
+            const payload = { 
+                instances: { prompt: prompt }, 
+                parameters: { "sampleCount": 1 } 
+            };
+            
+            // Ensure the overlay is visible for loading
+            overlayElement.style.opacity = 1;
+            loadingMessageElement.classList.remove('hidden', 'opacity-0'); 
+            loadingMessageElement.querySelector('span').textContent = `Generating ${key.replace('Image', ' image')}...`;
+
+
+            while (retryCount < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+                    
+                    if (base64Data) {
+                        const imageUrl = `data:image/png;base64,${base64Data}`;
+                        
+                        // 3. Cache the image data
+                        localStorage.setItem(key, imageUrl);
+                        
+                        // 4. Apply the image
+                        applyImage(imageUrl, bgElement, overlayElement, loadingMessageElement);
+                        
+                        return; // Success
+                    } else {
+                        throw new Error("Image data missing in response.");
+                    }
+
+                } catch (error) {
+                    console.error(`Image generation for ${key} failed:`, error);
+                    retryCount++;
+                    if (retryCount < maxRetries) {
+                        const delay = Math.pow(2, retryCount) * 1000;
+                        loadingMessageElement.querySelector('span').textContent = `Generation failed. Retrying in ${delay / 1000}s...`;
+                        await sleep(delay);
+                    } else {
+                        // Final failure message
+                        loadingMessageElement.innerHTML = `Image failed to load after ${maxRetries} tries. Using a solid background.`;
+                        loadingMessageElement.classList.remove('bg-black/70');
+                        loadingMessageElement.classList.add('bg-red-700/80');
+                        bgElement.style.backgroundImage = 'none'; // Clear any failed attempt
+                    }
+                }
+            }
+        }
+
+        // Initialize Image Generation and Caching for all sections
+        document.addEventListener('DOMContentLoaded', () => {
+            imageSections.forEach(config => {
+                generateAndSetImage(config);
+            });
+
+            // --- SCROLL ANIMATION LOGIC (Fade In) ---
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -100px 0px"
+            });
+
+            sections.forEach(section => {
+                section.classList.add('fade-in-section');
+
+                if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                    section.classList.add('is-visible');
+                } else {
+                    observer.observe(section);
+                }
+            });
+
+            // --- SMOOTH SCROLL FOR NAV LINKS ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
